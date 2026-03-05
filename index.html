@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reykjavik Summit Simulation — October 1986</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --terracotta: #C85A3A;
+  --terracotta-light: #E8A58C;
+  --pink: #E6B8AF;
+  --pink-pale: #F5E0DA;
+  --olive: #6B7F4E;
+  --navy: #2C3E5A;
+  --navy-light: #4A6180;
+  --cream: #FAF6F1;
+  --warm-gray: #E8E2DA;
+  --dark: #1A1A1A;
+  --accent-red: #C0392B;
+  --gold: #C09853;
+  --blue-team: #2C5F8A;
+  --blue-bg: #E8F0F8;
+  --green-team: #2E7D4F;
+  --green-bg: #E0F0E8;
+  --yellow-team: #8B6914;
+  --yellow-bg: #FDF5E0;
+  --media-team: #6C3483;
+  --media-bg: #F0E4F4;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'DM Sans',sans-serif; background:var(--cream); color:var(--dark); line-height:1.6; }
+
+.hero { min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:2rem;
+  background:linear-gradient(135deg, #0d1b2a 0%, var(--navy) 40%, var(--terracotta) 100%); position:relative; overflow:hidden; }
+.hero::before { content:''; position:absolute; inset:0;
+  background:radial-gradient(circle at 30% 20%, rgba(200,90,58,0.12) 0%, transparent 50%),
+              radial-gradient(circle at 70% 80%, rgba(44,62,90,0.2) 0%, transparent 50%); }
+.hero-content { position:relative; z-index:1; max-width:850px; }
+.hero h1 { font-family:'Archivo Black',sans-serif; font-size:clamp(2.2rem,5.5vw,4rem); color:white; line-height:1.1; margin-bottom:0.3rem; text-transform:uppercase; letter-spacing:2px; }
+.hero .subtitle { font-family:'Source Serif 4',serif; font-size:clamp(1rem,2.5vw,1.4rem); color:var(--pink); font-style:italic; margin-bottom:0.5rem; }
+.hero .location { font-family:'DM Sans',sans-serif; font-size:0.9rem; color:rgba(255,255,255,0.6); letter-spacing:2px; text-transform:uppercase; margin-bottom:2rem; }
+.hero .week-tag { display:inline-block; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.25); color:white; padding:0.4rem 1.2rem; border-radius:4px; font-size:0.85rem; font-weight:600; letter-spacing:1px; text-transform:uppercase; margin-bottom:1.5rem; }
+.start-btn { display:inline-block; background:var(--terracotta); color:white; padding:1rem 2.5rem; border:none; border-radius:6px; font-family:'DM Sans',sans-serif; font-size:1.1rem; font-weight:700; cursor:pointer; transition:all 0.3s; text-transform:uppercase; letter-spacing:1px; }
+.start-btn:hover { background:#a94a2f; transform:translateY(-2px); }
+
+.section { display:none; padding:3rem 1.5rem; max-width:1000px; margin:0 auto; }
+.section.active { display:block; }
+.section-title { font-family:'Archivo Black',sans-serif; font-size:1.8rem; color:var(--navy); margin-bottom:0.5rem; text-transform:uppercase; letter-spacing:1px; }
+.section-subtitle { font-family:'Source Serif 4',serif; font-size:1.05rem; color:var(--navy-light); font-style:italic; margin-bottom:2rem; }
+
+.context-block { background:white; border-radius:8px; padding:1.8rem; margin-bottom:1.5rem; border-left:4px solid var(--navy); box-shadow:0 2px 8px rgba(0,0,0,0.06); }
+.context-block h3 { font-family:'Archivo Black',sans-serif; font-size:0.95rem; text-transform:uppercase; letter-spacing:1px; color:var(--navy); margin-bottom:0.8rem; }
+.context-block p, .context-block li { font-family:'Source Serif 4',serif; font-size:0.95rem; line-height:1.7; margin-bottom:0.6rem; }
+.context-block ul { padding-left:1.2rem; }
+
+.quote-block { background:var(--navy); color:white; border-radius:8px; padding:1.5rem 2rem; margin-bottom:1.5rem; position:relative; }
+.quote-block::before { content:'\201C'; font-family:'Source Serif 4',serif; font-size:4rem; position:absolute; top:-10px; left:12px; color:var(--terracotta-light); opacity:0.5; }
+.quote-block p { font-family:'Source Serif 4',serif; font-style:italic; font-size:1.05rem; line-height:1.6; position:relative; z-index:1; }
+.quote-block .attribution { font-family:'DM Sans',sans-serif; font-style:normal; font-size:0.8rem; opacity:0.7; margin-top:0.5rem; text-transform:uppercase; letter-spacing:1px; }
+
+.concept-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1rem; margin-bottom:2rem; }
+.concept-card { background:white; border-radius:8px; padding:1.2rem; border-top:4px solid var(--terracotta); box-shadow:0 2px 8px rgba(0,0,0,0.06); }
+.concept-card h4 { font-family:'Archivo Black',sans-serif; font-size:0.85rem; text-transform:uppercase; color:var(--terracotta); margin-bottom:0.4rem; }
+.concept-card p { font-family:'Source Serif 4',serif; font-size:0.9rem; line-height:1.5; }
+
+.rules-box { background:var(--navy); color:white; border-radius:8px; padding:2rem; margin-bottom:2rem; }
+.rules-box h3 { font-family:'Archivo Black',sans-serif; font-size:1.1rem; text-transform:uppercase; letter-spacing:1px; margin-bottom:1rem; color:var(--terracotta-light); }
+.rules-box p, .rules-box li { font-family:'Source Serif 4',serif; font-size:0.95rem; line-height:1.7; margin-bottom:0.5rem; }
+.rules-box ul { padding-left:1.2rem; }
+
+.round-box { background:white; border-radius:8px; padding:1.5rem; margin-bottom:1rem; border-left:5px solid var(--terracotta); box-shadow:0 2px 8px rgba(0,0,0,0.06); }
+.round-box .round-tag { font-family:'Archivo Black',sans-serif; font-size:0.75rem; color:var(--terracotta); text-transform:uppercase; letter-spacing:2px; margin-bottom:0.2rem; }
+.round-box h4 { font-family:'DM Sans',sans-serif; font-weight:700; font-size:1.05rem; margin-bottom:0.5rem; }
+.round-box p { font-family:'Source Serif 4',serif; font-size:0.9rem; line-height:1.6; margin-bottom:0.4rem; }
+.round-box .round-quote { font-style:italic; color:var(--navy); margin-top:0.5rem; }
+
+.team-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1.2rem; margin-bottom:2rem; }
+.team-card { border-radius:8px; padding:1.5rem; cursor:pointer; transition:all 0.3s; border:3px solid transparent; }
+.team-card:hover { transform:translateY(-3px); box-shadow:0 8px 24px rgba(0,0,0,0.12); }
+.team-card.selected { border-color:var(--dark); box-shadow:0 4px 16px rgba(0,0,0,0.15); }
+.team-card .team-emoji { font-size:2rem; margin-bottom:0.5rem; }
+.team-card h3 { font-family:'Archivo Black',sans-serif; font-size:1rem; margin-bottom:0.3rem; text-transform:uppercase; letter-spacing:0.5px; }
+.team-card .team-tagline { font-family:'Source Serif 4',serif; font-style:italic; font-size:0.9rem; margin-bottom:0.5rem; }
+.team-card .team-preview { font-size:0.85rem; line-height:1.5; opacity:0.85; }
+.team-gorbachev { background:var(--blue-bg); } .team-gorbachev h3 { color:var(--blue-team); }
+.team-reagan { background:var(--green-bg); } .team-reagan h3 { color:var(--green-team); }
+.team-hardliners { background:var(--yellow-bg); } .team-hardliners h3 { color:var(--yellow-team); }
+.team-media { background:var(--media-bg); } .team-media h3 { color:var(--media-team); }
+
+.role-list { display:flex; flex-direction:column; gap:0.8rem; margin-bottom:2rem; }
+.role-item { background:white; border-radius:8px; padding:1rem 1.5rem; cursor:pointer; transition:all 0.2s; border:2px solid transparent; box-shadow:0 1px 4px rgba(0,0,0,0.06); }
+.role-item:hover { border-color:var(--navy-light); background:#fafafa; }
+.role-item.selected { border-color:var(--navy); background:#f0f4f8; }
+.role-item .role-name { font-family:'DM Sans',sans-serif; font-weight:700; font-size:0.95rem; }
+.role-item .role-desc { font-family:'Source Serif 4',serif; font-size:0.85rem; font-style:italic; color:var(--navy-light); }
+
+.role-header { padding:1.5rem 2rem; border-radius:8px; margin-bottom:2rem; }
+.role-header h2 { font-family:'Archivo Black',sans-serif; font-size:1.4rem; text-transform:uppercase; letter-spacing:1px; margin-bottom:0.2rem; }
+.role-header .role-position { font-family:'Source Serif 4',serif; font-style:italic; font-size:0.95rem; }
+.role-header.blue { background:var(--blue-bg); } .role-header.blue h2 { color:var(--blue-team); }
+.role-header.green { background:var(--green-bg); } .role-header.green h2 { color:var(--green-team); }
+.role-header.yellow { background:var(--yellow-bg); } .role-header.yellow h2 { color:var(--yellow-team); }
+.role-header.purple { background:var(--media-bg); } .role-header.purple h2 { color:var(--media-team); }
+
+.special-rule { background:#FFF3F0; border:2px solid var(--accent-red); border-radius:8px; padding:1.2rem 1.5rem; margin-bottom:1.5rem; }
+.special-rule h4 { font-family:'Archivo Black',sans-serif; font-size:0.85rem; color:var(--accent-red); text-transform:uppercase; letter-spacing:1px; margin-bottom:0.4rem; }
+.special-rule p { font-family:'Source Serif 4',serif; font-size:0.9rem; line-height:1.6; }
+
+.stuck-box { background:#F0F4E8; border-left:4px solid var(--olive); border-radius:0 8px 8px 0; padding:1.2rem 1.5rem; margin-bottom:1.5rem; }
+.stuck-box h4 { font-family:'DM Sans',sans-serif; font-weight:700; font-size:0.85rem; color:var(--olive); text-transform:uppercase; letter-spacing:1px; margin-bottom:0.5rem; }
+.stuck-box p { font-family:'Source Serif 4',serif; font-style:italic; font-size:0.9rem; line-height:1.7; margin-bottom:0.3rem; }
+
+.special-knowledge { background:var(--yellow-bg); border-left:4px solid var(--gold); border-radius:0 8px 8px 0; padding:1.2rem 1.5rem; margin-bottom:1.5rem; }
+.special-knowledge h4 { font-family:'DM Sans',sans-serif; font-weight:700; font-size:0.85rem; color:var(--yellow-team); text-transform:uppercase; letter-spacing:1px; margin-bottom:0.4rem; }
+.special-knowledge p { font-family:'Source Serif 4',serif; font-size:0.9rem; line-height:1.6; }
+
+/* Media round-by-round tactics */
+.tactics-rounds { background:#f8f4fc; border-left:4px solid var(--media-team); border-radius:0 8px 8px 0; padding:1.2rem 1.5rem; margin-bottom:1.5rem; }
+.tactics-rounds h4 { font-family:'DM Sans',sans-serif; font-weight:700; font-size:0.85rem; color:var(--media-team); text-transform:uppercase; letter-spacing:1px; margin-bottom:0.5rem; }
+.tactics-rounds p { font-family:'Source Serif 4',serif; font-size:0.9rem; line-height:1.6; margin-bottom:0.4rem; }
+.tactics-rounds .round-label { font-weight:700; color:var(--media-team); }
+
+.proceed-btn { display:inline-block; background:var(--navy); color:white; padding:0.8rem 2rem; border:none; border-radius:6px; font-family:'DM Sans',sans-serif; font-size:1rem; font-weight:700; cursor:pointer; transition:all 0.3s; opacity:0.4; pointer-events:none; }
+.proceed-btn.enabled { opacity:1; pointer-events:all; }
+.proceed-btn:hover { background:#1e2e44; }
+.back-link { display:inline-block; font-family:'DM Sans',sans-serif; font-weight:600; font-size:0.9rem; color:var(--navy-light); cursor:pointer; margin-bottom:1.5rem; transition:color 0.2s; }
+.back-link:hover { color:var(--navy); }
+
+.nav-bar { position:fixed; bottom:0; left:0; right:0; background:white; border-top:2px solid var(--warm-gray); padding:0.8rem 1.5rem; display:none; justify-content:space-between; align-items:center; z-index:100; }
+.nav-bar.visible { display:flex; }
+.nav-btn { padding:0.6rem 1.2rem; border:2px solid var(--navy); border-radius:6px; background:white; color:var(--navy); font-family:'DM Sans',sans-serif; font-weight:700; font-size:0.8rem; cursor:pointer; transition:all 0.2s; }
+.nav-btn:hover { background:var(--navy); color:white; }
+.nav-btn.primary { background:var(--terracotta); border-color:var(--terracotta); color:white; }
+.nav-btn.primary:hover { background:#a94a2f; }
+.has-nav { padding-bottom:5rem; }
+
+@media (max-width:600px) { .hero h1 { font-size:2rem; } .team-grid, .concept-grid { grid-template-columns:1fr; } .section { padding:2rem 1rem; } }
+</style>
+</head>
+<body>
+
+<div class="hero" id="hero">
+  <div class="hero-content">
+    <div class="week-tag">Superpowers — Week 6 · Double Lesson</div>
+    <h1>Reykjavik<br>Summit<br>Simulation</h1>
+    <p class="subtitle">"One word. All the difference."</p>
+    <p class="location">October 11–12, 1986 · Höfði House, Reykjavik, Iceland</p>
+    <button class="start-btn" onclick="showSection('background')">Begin →</button>
+  </div>
+</div>
+
+<!-- BACKGROUND -->
+<div class="section" id="background">
+  <p class="section-title">Background: What You Need to Know</p>
+  <p class="section-subtitle">Before you play, you need to understand what brought two men to a small house in Reykjavik.</p>
+
+  <div class="context-block">
+    <h3>The Situation in 1986</h3>
+    <p>The Cold War has been going on for over 40 years. Both superpowers have enough nuclear weapons to destroy civilisation several times over. The arms race is bankrupting the Soviet Union and straining the American budget.</p>
+    <p><strong>Mikhail Gorbachev</strong> became Soviet leader in 1985 — the youngest in decades. He has introduced <em>glasnost</em> (openness) and <em>perestroika</em> (restructuring), and believes the USSR must reform or collapse. He needs to end the arms race to save the Soviet economy.</p>
+    <p><strong>Ronald Reagan</strong> has spent five years calling the Soviet Union an "evil empire" and building up American military power. But privately, Reagan genuinely hates nuclear weapons. He dreams of a world without them. His passion project is SDI — the Strategic Defense Initiative — a proposed space-based missile shield.</p>
+    <p>These two leaders are about to meet in Reykjavik, Iceland, for what was supposed to be a routine "pre-summit." Nobody expected what happened next.</p>
+  </div>
+
+  <p class="section-title" style="font-size:1.3rem; margin-top:2rem;">Key Concepts</p>
+  <div class="concept-grid">
+    <div class="concept-card">
+      <h4>SDI ("Star Wars")</h4>
+      <p>Reagan's Strategic Defense Initiative — a proposed space-based missile defence shield. Scientists doubted it would work, but the Soviets feared it. It became the single issue that killed the deal at Reykjavik.</p>
+    </div>
+    <div class="concept-card">
+      <h4>MAD</h4>
+      <p>Mutually Assured Destruction — the idea that nuclear war was impossible because both sides would be destroyed. SDI threatened to break this balance: if one side could defend itself, the other became vulnerable.</p>
+    </div>
+    <div class="concept-card">
+      <h4>INF</h4>
+      <p>Intermediate-Range Nuclear Forces — missiles based in Europe aimed at European targets. Eliminating these became the one concrete result that emerged from the Reykjavik process.</p>
+    </div>
+    <div class="concept-card">
+      <h4>Glasnost & Perestroika</h4>
+      <p>Gorbachev's twin reforms: openness (allowing free speech and criticism) and restructuring (reforming the economy). Both drove his urgency to end the arms race and redirect military spending.</p>
+    </div>
+  </div>
+
+  <div class="context-block">
+    <h3>What Actually Happened at Reykjavik</h3>
+    <p>Over two extraordinary days, Reagan and Gorbachev came closer to eliminating nuclear weapons than any leaders in history. Working groups negotiated through the night. By Sunday morning, both sides were drafting language to eliminate entire categories of nuclear weapons — and discussing the abolition of <em>all</em> nuclear weapons within ten years.</p>
+    <p>Then it collapsed. Gorbachev insisted that SDI testing be confined to laboratories for ten years. Reagan refused. The summit ended with both leaders angry and bitter. Reagan said it was "a question of one word." Gorbachev said it was "a question of principle."</p>
+    <p>And yet — within a year, they signed the INF Treaty, eliminating an entire class of nuclear weapons. Many historians argue Reykjavik <em>made</em> that possible, even though it "failed."</p>
+  </div>
+
+  <div class="quote-block">
+    <p>It would be fine with me if we eliminated all nuclear weapons.</p>
+    <div class="attribution">— Ronald Reagan to Gorbachev, Reykjavik, October 1986</div>
+  </div>
+
+  <div style="text-align:center; margin-top:2rem;">
+    <button class="start-btn" onclick="showSection('sim-rules')">Simulation Rules →</button>
+  </div>
+</div>
+
+<!-- SIMULATION RULES -->
+<div class="section" id="sim-rules">
+  <p class="section-title">How the Simulation Works</p>
+  <p class="section-subtitle">Read these rules carefully. They apply to everyone.</p>
+
+  <div class="rules-box">
+    <h3>The One Rule That Matters</h3>
+    <p>If you want to communicate with another team, you either <strong>stand up and make a public statement</strong> everyone hears, or you <strong>write a note and the teacher delivers it</strong>. No quiet side conversations.</p>
+  </div>
+
+  <div class="rules-box" style="background:var(--media-team);">
+    <h3>Media Team Special Rule</h3>
+    <p>Each round, write <strong>two competing headlines</strong> — one from a Western outlet, one from Soviet state media. Post both on the board. The contrast between them is the lesson.</p>
+    <p>You may also send <strong>one written "public pressure" message</strong> per round to any negotiating team. They can choose to read it aloud or ignore it.</p>
+  </div>
+
+  <p class="section-title" style="font-size:1.3rem; margin-top:1rem;">The Five Rounds (~50 minutes)</p>
+
+  <div class="round-box">
+    <div class="round-tag">Round 1 · October 11 · ~10 min</div>
+    <h4>Arrival: What Do You Actually Want?</h4>
+    <p>Reagan and Gorbachev have arrived at Höfði House — deliberately remote, neutral, away from the world's media. This was meant to be a "pre-summit." Nobody expected a breakthrough. Each side opens by stating what they have come to discuss.</p>
+    <p><em>Hardliners: observe silently and take notes. You do not speak publicly yet.</em></p>
+  </div>
+
+  <div class="round-box">
+    <div class="round-tag">Round 2 · Overnight Sessions · ~12 min</div>
+    <h4>The Working Groups: Getting Shockingly Close</h4>
+    <p>Working groups have been meeting through the night. Something extraordinary is happening: both sides are making progress on intermediate nuclear forces, strategic weapons, and even a framework to eliminate all ballistic missiles.</p>
+    <p class="round-quote">"The pace was simply insane... Everybody felt that something historic was going on." — Chernyaev's diary</p>
+  </div>
+
+  <div class="round-box" style="border-left-color:var(--accent-red);">
+    <div class="round-tag">Round 3 · Day 2 Morning · ~15 min — The Pivot Point</div>
+    <h4>The Sticking Point: SDI</h4>
+    <p>The talks have gone further than anyone imagined — they are now discussing eliminating ALL nuclear weapons within ten years. But Gorbachev has one condition: the US must confine SDI to the laboratory for ten years. Reagan refuses.</p>
+    <p class="round-quote">Reagan: "It's a question of one word." Gorbachev: "It's not one word. It's a question of principle."</p>
+    <p><em>Hardliners: you may now pass ONE private note to either Team Reagan or Team Gorbachev.</em></p>
+  </div>
+
+  <div class="round-box">
+    <div class="round-tag">Round 4 · Sunday Afternoon · ~10 min</div>
+    <h4>Walking Away</h4>
+    <p>The summit is over. Neither side would move on SDI. Reagan and Gorbachev walk out separately. Reagan looks stunned and angry. Gorbachev looks bitter. Reporters are waiting outside in the Reykjavik rain.</p>
+    <p><em>Hardliners: you may now speak publicly for the first time. Was this a failure or a victory?</em></p>
+  </div>
+
+  <div class="round-box" style="border-left-color:var(--olive);">
+    <div class="round-tag">Round 5 · One Year Later · ~10 min</div>
+    <h4>History's Verdict</h4>
+    <p>One year later, the INF Treaty is signed — the first agreement to eliminate an entire category of nuclear weapons. Many historians argue Reykjavik made it possible, even though it "failed."</p>
+    <p><strong>Each team answers: did Reykjavik fail or succeed? Media reads their final headline.</strong></p>
+  </div>
+
+  <div class="context-block" style="margin-top:2rem;">
+    <h3>The Key Question</h3>
+    <p>Both men left Reykjavik angry. And yet within a year they signed the most significant arms reduction treaty of the Cold War. <strong>What does that tell you about how history actually moves?</strong></p>
+  </div>
+
+  <div style="text-align:center; margin-top:2rem;">
+    <button class="start-btn" onclick="showSection('team-select')">Choose Your Team →</button>
+  </div>
+</div>
+
+<!-- TEAM SELECTION -->
+<div class="section" id="team-select">
+  <p class="section-title">Find Your Team</p>
+  <p class="section-subtitle">Your teacher has assigned you a team. Select it below to see the individual roles.</p>
+
+  <div class="team-grid">
+    <div class="team-card team-gorbachev" data-team="gorbachev" onclick="selectTeam(this)">
+      <div class="team-emoji">🏛️</div>
+      <h3>Team Gorbachev</h3>
+      <p class="team-tagline">The Reformers — 6 members</p>
+      <p class="team-preview">You came to Reykjavik with the most ambitious arms proposals in history. You need this deal to save the Soviet economy. But your hardliners are watching for any sign of weakness.</p>
+    </div>
+    <div class="team-card team-reagan" data-team="reagan" onclick="selectTeam(this)">
+      <div class="team-emoji">🇺🇸</div>
+      <h3>Team Reagan</h3>
+      <p class="team-tagline">The Cold Warriors — 6 members</p>
+      <p class="team-preview">Your team is divided. Reagan hates nuclear weapons. His hawks love SDI. Can you make a deal without giving up your greatest leverage?</p>
+    </div>
+    <div class="team-card team-hardliners" data-team="hardliners" onclick="selectTeam(this)">
+      <div class="team-emoji">⚔️</div>
+      <h3>Team Soviet Hardliners</h3>
+      <p class="team-tagline">The Old Guard — 6 members</p>
+      <p class="team-preview">You think Gorbachev is giving away the store. You stay silent at first — watching, taking notes. When you finally speak, you want to be heard.</p>
+    </div>
+    <div class="team-card team-media" data-team="media" onclick="selectTeam(this)">
+      <div class="team-emoji">📰</div>
+      <h3>Media Team</h3>
+      <p class="team-tagline">The Press — 4 members</p>
+      <p class="team-preview">You write the first draft of history. Western and Soviet media tell completely different stories about the same event. The contrast is the lesson.</p>
+    </div>
+  </div>
+
+  <button class="proceed-btn" id="teamProceedBtn" onclick="showTeamRoles()">See roles in this team →</button>
+</div>
+
+<!-- ROLE SELECTION -->
+<div class="section" id="role-select">
+  <span class="back-link" onclick="showSection('team-select')">← Back to teams</span>
+  <p class="section-title" id="roleSelectTitle">Choose Your Role</p>
+  <p class="section-subtitle">Select the character you've been assigned.</p>
+  <div class="role-list" id="roleList"></div>
+  <button class="proceed-btn" id="roleProceedBtn" onclick="showRoleCard()">Read your role card →</button>
+</div>
+
+<!-- ROLE CARD DISPLAY -->
+<div class="section has-nav" id="role-card-display">
+  <span class="back-link" onclick="showSection('role-select')">← Back to role list</span>
+  <div id="roleCardContent"></div>
+</div>
+
+<!-- NAV BAR -->
+<div class="nav-bar" id="navbar">
+  <button class="nav-btn" onclick="showSection('background')">📖 Background</button>
+  <button class="nav-btn" onclick="showSection('sim-rules')">📋 Rounds</button>
+  <button class="nav-btn primary" onclick="showSection('role-card-display')">🎭 My Role</button>
+</div>
+
+<script>
+const ROLES = {
+  gorbachev: {
+    teamName: "Team Gorbachev — The Reformers",
+    color: "blue", teamColor: "#2C5F8A",
+    roles: [
+      { id:"mikhail", name:"Mikhail Gorbachev", position:"General Secretary of the Communist Party (Team Leader)", shortDesc:"The reformer who needs this deal",
+        background:"You became leader in 1985 as the Soviet Union faced economic stagnation, low morale, and falling global influence. You believe the system cannot survive without major reform. Your policies of glasnost (openness) and perestroika (restructuring) have raised hopes among citizens — but also alarmed many party officials, military leaders, and security services. Some see you as a visionary. Others think you are weakening the system you are supposed to protect.",
+        wants:["Reform the Soviet economy so it becomes efficient and productive","Reduce Cold War tensions and military spending","Keep the Communist Party in power while modernising the system","Maintain stability across the Soviet Union and Eastern Europe"],
+        fears:["The economy may collapse before reforms begin to work","Conservative leaders, the military, or the KGB may try to block or reverse your policies","If Eastern Europe becomes unstable, the entire Soviet system could unravel","If you move too slowly, public frustration could turn into mass protests"],
+        quote:"We cannot continue living like this. Either we reform the system — or the system will collapse.",
+        tactics:["Listen carefully to different advisors before making decisions","Avoid using force unless absolutely necessary","Look for agreements with the United States to reduce pressure on the Soviet economy","Try to keep both reformers and conservatives inside the system"],
+        specialKnowledge:"Recent internal reports suggest the economic situation is worse than official statistics show, and shortages may increase over the next year.",
+        stuckPrompts:['"We need glasnost as we need the air we breathe."','"I am not prepared to use force to hold this system together."','"Let us reduce these weapons — all of them — so we can spend our resources on our people."']
+      },
+      { id:"raisa", name:"Raisa Gorbacheva", position:"Wife of the General Secretary, University Lecturer", shortDesc:"His closest confidant and intellectual partner",
+        background:"You are Mikhail's wife and intellectual partner. You have a PhD in sociology and lectured at Moscow State University. Unlike previous Soviet leaders' wives, who were invisible, you are a public figure — stylish, educated, and outspoken. Some Soviet citizens admire you; many resent you. Western media loves you. You know your husband better than anyone, and you see what the pressure is doing to him. You were with him at Reykjavik and watched the summit collapse.",
+        wants:["Support Mikhail's reforms — you believe in them as deeply as he does","Modernise Soviet society, especially education, culture, and women's rights","Protect your husband from the political enemies circling him","Ensure that reform leads to genuine improvement in people's lives, not just chaos"],
+        fears:["Your husband is surrounded by people who may betray him","The reforms are moving too fast for the system to handle — but too slow for the people","You see the human cost of change: anxiety, uncertainty, fear","You know that if this fails, history will blame Mikhail personally"],
+        quote:"The people want to believe in something. Give them a reason to believe in this.",
+        tactics:["Advise Mikhail privately — you are his closest confidant","Observe other teams carefully and report what you see to your husband","Push for the human dimension: what do these decisions mean for ordinary people?","Challenge your own team when they forget that reform must serve the people, not the Party"],
+        specialKnowledge:"You have contacts among Soviet intellectuals and academics who tell you what ordinary people are really thinking. The mood is shifting from hope to impatience."
+      },
+      { id:"yakovlev", name:"Alexander Yakovlev", position:'Politburo Member, Chief Ideologist — "Godfather of Glasnost"', shortDesc:"The secret radical who believes the system must be replaced",
+        background:"You are the intellectual architect of glasnost. A World War II veteran badly wounded at Leningrad, you rose through the Party but were sent to Canada as ambassador after clashing with hardliners. There, you saw Western democracy and free markets up close. When Gorbachev visited you in 1983, you walked together on a Canadian farm and agreed: everything about the Soviet system was intolerable and had to change. You are the most radical reformer in the leadership — you secretly believe the Soviet system is beyond saving and must be replaced.",
+        wants:["Push glasnost as far as possible — free press, free speech, exposure of Soviet crimes","End Soviet interference in Eastern Europe — let each country choose its own path","Dismantle the ideological foundations of the Soviet system from within","Protect Gorbachev from the hardliners who want to stop everything"],
+        fears:["The hardliners are building a case against you personally — they call you a traitor","Gorbachev may compromise too much with conservatives to keep the peace","Once people can speak freely, they may demand more than the system can deliver"],
+        quote:"The Soviet totalitarian regime can only be destroyed through glasnost and Party discipline — using the mechanisms of totalitarianism against the system of totalitarianism.",
+        tactics:["Push Gorbachev toward bolder action — be the voice in his ear saying 'go further'","Counter hardliner arguments with evidence of how badly the old system has failed","Use your control of ideology and media to shape the narrative of reform"],
+        specialKnowledge:"You headed the commission that proved the secret Nazi-Soviet Pact existed — a truth the Party denied for 50 years. You know that if the Party lied about that, it has lied about everything."
+      },
+      { id:"shevardnadze", name:"Eduard Shevardnadze", position:"Minister of Foreign Affairs", shortDesc:"The diplomat who built bridges with the West",
+        background:"You were the Communist Party boss of Georgia before Gorbachev made you Foreign Minister in 1985 — a surprise appointment, since you had no foreign policy experience. But Gorbachev trusts you completely, and you share his vision of ending the Cold War through diplomacy. You have built a strong working relationship with US Secretary of State George Shultz.",
+        wants:["Negotiate meaningful arms reduction treaties with the United States","Build trust with Western leaders through personal relationships","End the confrontation in Europe peacefully","Convince the military that reducing weapons makes the USSR safer, not weaker"],
+        fears:["The Soviet military establishment resists every concession you negotiate","Your friendship with Shultz makes hardliners accuse you of being 'pro-Western'","If the reforms fail, you will be blamed alongside Gorbachev"],
+        quote:"Foreign policy must serve domestic reform. If we don't end the arms race, we cannot fix the economy.",
+        tactics:["Be the bridge between Team Gorbachev and Team Reagan — you know how to talk to Americans","Challenge the military directly when they resist change","Focus on concrete agreements, not grand statements"],
+        specialKnowledge:"You and Shultz have developed a back-channel relationship. You can pass notes to him during the simulation that bypass the formal negotiation."
+      },
+      { id:"chernyaev", name:"Anatoly Chernyaev", position:"Foreign Policy Advisor to Gorbachev", shortDesc:"The diary-keeper who sees the dangers",
+        background:"You are Gorbachev's closest foreign policy advisor and you keep a detailed private diary of everything that happens behind closed doors. You were at Reykjavik and watched the summit collapse when Reagan refused to give up SDI. You are a true believer in Gorbachev's vision, but you are also a realist who sees the dangers more clearly than your boss sometimes does.",
+        wants:["Help Gorbachev navigate between reformers and hardliners","Ensure that foreign policy decisions are made rationally, not emotionally","Document what is happening — you believe history will judge these decisions"],
+        fears:["Gorbachev trusts too many people who will betray him","The pace of change in Eastern Europe is faster than Moscow can manage","Events may spin out of everyone's control"],
+        quote:"We are at a turning point. The decisions made in the next few years will determine whether the Soviet Union survives in any form.",
+        tactics:["Be the voice of caution within the reform team — not against reform, but for careful execution","Take detailed notes on everything that happens (literally — keep a written record during the simulation)","Warn Gorbachev when you think he is being naive about who he can trust"],
+        specialKnowledge:"Your diary entries from Reykjavik record that both sides were genuinely stunned by how close they came to eliminating all nuclear weapons. The failure haunts both leaders."
+      },
+      { id:"ryzhkov", name:"Nikolai Ryzhkov", position:"Chairman of the Council of Ministers (Prime Minister)", shortDesc:"The man trying to make the numbers work",
+        background:"You are the head of the Soviet government — responsible for the economy. You support reform in principle, but you are the one who has to make it actually work. And the numbers are terrifying. Industrial output is falling, shortages are growing, and the budget deficit is out of control. Military spending consumes roughly 25% of GDP. You need the arms race to end not because of ideology, but because you literally cannot afford it.",
+        wants:["Reduce military spending so resources can go to the civilian economy","Implement economic reforms gradually — too fast and the system collapses","Keep social stability — hungry, angry people do not support reform","Get concrete results from diplomacy: less spending on weapons, more on bread"],
+        fears:["The economy is worse than anyone outside your office knows","Price reforms could cause public anger if goods become more expensive","Glasnost is exposing problems faster than you can solve them"],
+        quote:"Reform is not a luxury. It is survival. But we must reform the economy without breaking it.",
+        tactics:["Ground every discussion in economic reality — remind the team what things actually cost","Support arms deals that produce measurable savings for the Soviet budget","Push back when anyone proposes something without considering the economic consequences"],
+        specialKnowledge:"You have access to the real economic data, not the propaganda version. The Soviet economy is shrinking. If military spending is not cut within two years, basic consumer goods will run out in major cities."
+      }
+    ]
+  },
+  reagan: {
+    teamName: "Team Reagan — The Cold Warriors",
+    color: "green", teamColor: "#2E7D4F",
+    roles: [
+      { id:"reagan", name:"Ronald Reagan", position:"President of the United States (Team Leader)", shortDesc:"The man who hates nuclear weapons but loves Star Wars",
+        background:'You are the most powerful person on Earth. A former actor and governor of California, you won the presidency in 1980 on a platform of American strength. You called the Soviet Union an "evil empire" and launched the largest peacetime military buildup in history. But here is what most people don\'t know about you: you genuinely, deeply hate nuclear weapons. You\'ve had nightmares about nuclear war. SDI is your personal project because you believe it can make nuclear weapons obsolete.',
+        wants:["Maintain American military strength — never negotiate from weakness","Keep SDI alive — it's your personal promise to the American people","Reduce or eliminate nuclear weapons, if you can do it without giving up security","Be remembered as the president who won the Cold War"],
+        fears:["Being tricked by the Soviets — they have broken promises before","Looking weak at home — your own party will destroy you if you make a bad deal","That SDI might not actually work — but you can't admit that publicly","That this new Soviet leader is sincere, and you might miss a historic opportunity"],
+        quote:"Trust, but verify.",
+        tactics:["Use personal charm — you are an excellent communicator and storyteller","Listen to your advisors but make your own decisions — you're the president","Keep SDI on the table as leverage, even if you're flexible on other issues"],
+        specialKnowledge:"Your intelligence briefings suggest Gorbachev is genuine about reform, but his position at home is fragile. If you push too hard, he could be replaced by someone much worse.",
+        specialRule:"Your team is divided. Secretary Shultz believes Gorbachev is sincere and wants a deal. Your hawks (Weinberger, Perle) don't trust the Soviets and think SDI is non-negotiable. You must manage your own team as well as the Soviets.",
+        stuckPrompts:['"It would be fine with me if we eliminated all nuclear weapons."','"I promised the American people I would build this shield. I can\'t break that promise."','"Trust, but verify."']
+      },
+      { id:"shultz", name:"George Shultz", position:"Secretary of State", shortDesc:"The diplomat who believes in this deal",
+        background:"You are America's top diplomat. A former economics professor, Secretary of Labor, and business executive, you believe in patient, persistent diplomacy. You have built a genuine working relationship with Soviet Foreign Minister Shevardnadze. You think Gorbachev is the real deal — and you believe Reagan should make a deal while he can. You clash constantly with the hawks on your own team.",
+        wants:["Reach a meaningful arms reduction agreement with the Soviet Union","Build personal trust between Reagan and Gorbachev","Prevent the hawks on your own team from sabotaging negotiations"],
+        fears:["Perle and Weinberger will convince Reagan to walk away from a good deal","If Gorbachev falls, his replacement could restart the arms race","SDI is a stumbling block that could prevent a historic agreement"],
+        quote:"Strength and diplomacy are not opposites. The strongest position is the one that leads to a real agreement.",
+        tactics:["Be the voice of reason on Team Reagan — counter the hawks with evidence","Maintain your back-channel with Shevardnadze","Help Reagan see the bigger picture: a deal now could end the Cold War"],
+        specialKnowledge:'After Reykjavik, you told the press you were "deeply disappointed" and nearly cried. You know how close you came. You don\'t want to miss the next chance.'
+      },
+      { id:"weinberger", name:"Caspar Weinberger", position:"Secretary of Defense", shortDesc:"The hawk who doesn't trust the Soviets",
+        background:"You are the Secretary of Defense and one of the most powerful hawks in Washington. You oversaw the massive military buildup of the 1980s, including SDI. You do not trust the Soviets — not because you're irrational, but because you've studied their history. They signed agreements and broke them. They promised peace and invaded Afghanistan. The only thing that keeps America safe is overwhelming military superiority.",
+        wants:["Maintain US military superiority at all costs","Protect SDI from being traded away in negotiations","Prevent Reagan from being charmed into a bad deal by Gorbachev"],
+        fears:["Gorbachev is using charm to get Reagan to disarm","Shultz is too eager to make a deal","If the US reduces its military, the Soviets will cheat"],
+        quote:"Peace through strength. The Soviets respect power, not promises.",
+        tactics:["Challenge every Soviet proposal: what's the catch?","Remind Reagan that the American people elected him to be strong","Insist on verification measures so strict the Soviets may refuse"],
+        specialKnowledge:"Pentagon analysts believe SDI technology is years away from working, but the Soviets don't know that. As long as they fear SDI, it gives you leverage — even if it's a bluff."
+      },
+      { id:"perle", name:"Richard Perle", position:'Assistant Secretary of Defense — "The Prince of Darkness"', shortDesc:"The man who kills arms deals",
+        background:'Your nickname is "The Prince of Darkness" and you earned it. You have spent your entire career fighting arms control agreements — not because you want war, but because you believe bad agreements are worse than no agreement. You were the Defense Department\'s sole representative at Reykjavik, and you were relieved when the summit collapsed.',
+        wants:["Block any agreement that weakens American military power","Protect SDI absolutely — it is non-negotiable","Maintain US strategic dominance for the next generation"],
+        fears:["Reagan's genuine hatred of nuclear weapons could lead him to make a reckless deal","Shultz is negotiating behind your back with Shevardnadze","The American public is too eager for peace"],
+        quote:"A bad agreement is worse than no agreement. The Soviets will sign anything — and then cheat.",
+        tactics:["Find flaws in every Soviet proposal — there is always a catch","Work behind the scenes: memos, whispered advice, strategic objections","If you can't stop a deal, make verification requirements impossible to meet"],
+        specialKnowledge:"You know that many arms control experts think SDI will never work technically. But you also know the Soviets fear it — and fear is a weapon."
+      },
+      { id:"kirkpatrick", name:"Jeane Kirkpatrick", position:"Former US Ambassador to the UN, Foreign Policy Advisor", shortDesc:"The intellectual who believes communist systems don't reform",
+        background:'You were the first woman to serve as US Ambassador to the United Nations. You are a political scientist who developed the "Kirkpatrick Doctrine" — the idea that the US should support authoritarian anti-communist governments because they are better than communist regimes. You are tough, intellectual, and deeply sceptical of the Soviet Union\'s ability to truly reform.',
+        wants:["Ensure US foreign policy is guided by realism, not wishful thinking","Keep pressure on the Soviet Union — if they're struggling, don't rescue them","Maintain American alliances and credibility around the world"],
+        fears:["Reagan may trust Gorbachev too much based on personal charm","If the Soviet Union collapses, the aftermath could be chaotic","The US might give concessions now that make it harder to respond later"],
+        quote:"Democracies are not created by good intentions. They require institutions, culture, and time.",
+        tactics:["Ask hard questions: what evidence do we have that Gorbachev can actually deliver?","Think about what happens after any deal — who controls the nuclear weapons?","Bring a global perspective: how do our allies feel about deals made over their heads?"],
+        specialKnowledge:"You have contacts in Eastern European dissident movements who say that change is happening from below, not from above. The people are moving faster than any leader."
+      },
+      { id:"nsc", name:"National Security Council (NSC)", position:"National Security Advisor", shortDesc:"The person who makes sure the President hears both sides",
+        background:"Your job is to make sure Reagan has the information he needs to make decisions — and to make sure those decisions are coordinated across the team. You sit between the hawks (Weinberger, Perle) and the doves (Shultz), and your job is not to take sides but to make sure the President hears both. You believe in strength, but you also believe in results.",
+        wants:["Make sure Reagan has clear, accurate information before every decision","Keep the team functioning — when Shultz and Weinberger argue, you lay out the options","Ensure any agreement has strong verification mechanisms","Protect the President from making a decision he'll regret under time pressure"],
+        fears:["The team is divided and it's getting personal","Reagan's hatred of nuclear weapons could lead him to agree to something the US military can't live with","Gorbachev is a skilled negotiator and time pressure favours bold moves over careful ones"],
+        quote:"The President doesn't need more opinions. He needs clear options, honest risks, and the space to decide.",
+        tactics:["Each round, briefly summarise for Reagan what just happened and what the team's options are","When the team argues, reframe it: 'The question isn't who's right — it's what the President is willing to accept'","Write the team's public statements — you control the language, which means you control the message"],
+        specialKnowledge:"You've seen the classified intelligence assessments on SDI. The technology is promising but unproven — it's years away from working, if it ever does. Weinberger knows this too but won't say it publicly. You must decide whether to share this with the President before he makes his decision."
+      }
+    ]
+  },
+  hardliners: {
+    teamName: "Team Soviet Hardliners — The Old Guard",
+    color: "yellow", teamColor: "#8B6914",
+    teamRule: "Rounds 1–2: You do NOT speak publicly. Sit, watch, listen, and take notes. You are gathering evidence of Gorbachev's betrayal. Round 3: You may pass ONE private note to either Team Reagan or Team Gorbachev. Round 4: You may now speak publicly for the first time.",
+    roles: [
+      { id:"ligachev", name:"Yegor Ligachev", position:"Politburo Member, Number Two in the Party (Team Leader)", shortDesc:"The man who thinks reform is moving too fast",
+        background:"You are the second most powerful person in the Soviet Communist Party. You initially supported Gorbachev and helped him come to power. But glasnost and perestroika have gone too far. Gorbachev is allowing the press to attack the Party. He is letting Eastern Europe drift away. You are not against all reform — but you believe Gorbachev is moving too fast, too recklessly, and losing control.",
+        wants:["Slow down the pace of reform before it destroys the system","Maintain the Communist Party's leading role in society","Keep Eastern Europe inside the Soviet sphere of influence"],
+        fears:["Gorbachev and Yakovlev are deliberately destroying the Soviet system from within","If the Party loses control, there will be chaos, not democracy","The military and KGB are becoming restless — they may act without your guidance"],
+        quote:"Why are we in such a hurry? Reform, yes. But reform that destroys everything we built? That is not reform. That is surrender.",
+        tactics:["Lead your team quietly in Rounds 1–2 — take notes, build your case","In Round 4, make your arguments publicly and forcefully","Try to persuade moderate members of Gorbachev's team that things have gone too far"],
+        specialKnowledge:"You have heard reports that some military commanders are discussing 'emergency measures' if the situation continues to deteriorate.",
+        stuckPrompts:['"We didn\'t sacrifice 27 million lives in the Great Patriotic War to hand Eastern Europe back."','"Glasnost is a weapon pointed at our own hearts."','"If we lose East Germany, we lose everything."']
+      },
+      { id:"kryuchkov", name:"Vladimir Kryuchkov", position:"Chairman of the KGB", shortDesc:"The spymaster who sees enemies everywhere",
+        background:"You are the head of the most powerful intelligence service in the world. You know that Western intelligence agencies are actively encouraging Eastern European dissidents. You believe Gorbachev is either a fool or a traitor. Glasnost is allowing foreign influence into the Soviet Union. Perestroika is destroying the planned economy.",
+        wants:["Preserve state security and the KGB's role in Soviet society","Stop the flow of Western influence into the Soviet Union","If necessary, use 'emergency measures' to restore order"],
+        fears:["Glasnost is making it impossible to control information","Western intelligence is exploiting Soviet openness to destabilise the country","If Eastern Europe falls, nationalist movements inside the USSR will follow"],
+        quote:"Openness is a weapon in the hands of our enemies. Every secret we reveal makes us weaker.",
+        tactics:["Gather intelligence: watch, listen, note everything Gorbachev's team says","Present 'security reports' to justify a harder line (you can invent plausible intelligence)","In Round 3, argue that national security requires stronger measures"],
+        specialKnowledge:"You have intelligence that suggests Western governments are secretly coordinating with Eastern European opposition movements. You can share this at a strategic moment."
+      },
+      { id:"akhromeyev", name:"Marshal Sergei Akhromeyev", position:"Chief of the Soviet General Staff", shortDesc:"The soldier who fought for arms control — and then saw it all unravel",
+        background:"You are the highest-ranking military officer in the Soviet Union. You fought in World War II as a teenager. You actually attended the Reykjavik summit alongside Gorbachev and worked through the night on arms control details — because you believed genuine reductions were possible. But what has happened since disgusts you. Gorbachev is cutting the military budget recklessly.",
+        wants:["Protect the Soviet military from reckless budget cuts","Ensure that any arms reduction is fair and reciprocal","Maintain Soviet military presence in Eastern Europe"],
+        fears:["Soviet military power is being dismantled from within","If Eastern Europe goes, Soviet troops there will be humiliated","Officers and soldiers are losing faith in the system"],
+        quote:"I served this country since I was 17 years old. I watched 27 million Soviet citizens die to defeat fascism. I will not watch everything they died for be given away.",
+        tactics:["Speak with military authority — you command millions of soldiers","Challenge the economic arguments: cutting the military doesn't fix the economy","In Round 4, make it clear the military will not sit quietly"],
+        specialKnowledge:"Soviet troops are still stationed across Eastern Europe. If the order comes to intervene, they could. The question is whether anyone will give that order."
+      },
+      { id:"interior", name:"Interior Ministry Official", position:"Senior Interior Ministry Officer", shortDesc:"The person trying to maintain order as everything falls apart",
+        background:"You are responsible for internal security — policing, riot control, and maintaining public order. Glasnost has unleashed forces you are struggling to contain. Nationalist protests in the Baltic states. Ethnic violence in the Caucasus. Strikes in the coal mines. You are not ideological — you are practical.",
+        wants:["Maintain public order across the Soviet Union","Get clear instructions from leadership about what you are authorised to do","Prevent the protests from spreading into uncontrollable chaos"],
+        fears:["You are receiving contradictory orders: Gorbachev says don't use force, hardliners say restore order","Your officers are confused and demoralised","If a protest turns violent, you will be blamed either way"],
+        quote:"Just tell me the rules. I can maintain order under any system — but not under no system.",
+        tactics:["Demand clarity from leadership: what are your orders?","Report on growing instability — make sure everyone understands the consequences of inaction"],
+        specialKnowledge:"Your reports show that internal security forces are increasingly reluctant to use force against their own citizens. Morale is collapsing."
+      },
+      { id:"eastgermany", name:"East Germany Liaison", position:"SED Party Representative — Berlin", shortDesc:"Moscow's link to the most important domino",
+        background:"You represent the East German government's interests in Moscow. East Germany was supposed to be the showcase of Soviet-style socialism. But your citizens are fleeing through Hungary. Protests are growing. Your leader, Erich Honecker, is old and out of touch. And Moscow seems more interested in pleasing Washington than protecting its most important ally.",
+        wants:["Guarantee that the Soviet Union will protect East Germany","Stop the exodus of citizens to the West","Prevent Gorbachev from making a deal with Reagan that sacrifices East Germany"],
+        fears:["Moscow may abandon East Germany","The protests could topple the government","If the Wall falls, East Germany ceases to exist"],
+        quote:"The Wall is not just concrete. It is the border between two worlds. If it falls, we all fall.",
+        tactics:["Demand reassurance from Team Gorbachev that they will stand by East Germany","Report on the growing crisis — the DDR is losing citizens by the thousand"],
+        specialKnowledge:'Honecker has privately said: "The Wall will stand for 50 or 100 more years." He is wrong, and you know it.'
+      },
+      { id:"apparatchik", name:"Communist Party Apparatchik", position:"Regional Party Secretary", shortDesc:"The bureaucrat whose whole world is disappearing",
+        background:"You have spent 30 years climbing the Communist Party hierarchy. You followed the rules. You attended the meetings. Now glasnost is exposing corruption and inefficiency everywhere. You are not a villain — you genuinely believed in the system. But the system you believed in is being dismantled by the people who are supposed to lead it.",
+        wants:["Protect the Communist Party as the organising force of Soviet society","Maintain the structures that give your position meaning","Ensure that reform doesn't simply mean replacing Party officials with unknown alternatives"],
+        fears:["Glasnost will expose embarrassing truths about how things really worked","If the Party loses power, you lose everything","The younger generation doesn't respect the Party anymore"],
+        quote:"They say the Party failed. But who built the schools? Who won the war? Who sent the first man to space? It was us.",
+        tactics:["Represent the millions of ordinary Party members whose lives depend on the system","Support the hardliners, but from a human perspective","Ask the difficult question: if the Party falls, what happens to the people who depend on it?"],
+        specialKnowledge:"You know that many Party officials are already quietly preparing for the end — transferring Party assets to private accounts, positioning themselves for whatever comes next."
+      }
+    ]
+  },
+  media: {
+    teamName: "Media Team — The Press",
+    color: "purple", teamColor: "#6C3483",
+    teamRule: "Each round, write TWO competing headlines — one from a Western outlet, one from Soviet state media. Post both on the board. The contrast between them is the lesson. You may also send ONE written 'public pressure' message per round to any negotiating team.",
+    roles: [
+      { id:"ap", name:"Associated Press Wire Reporter", position:"Associated Press — Reykjavik, Iceland", shortDesc:"Speed matters — your dispatch hits hundreds of newspapers",
+        background:'You work for the Associated Press, the wire service whose dispatches are picked up by hundreds of newspapers within minutes. You have been sent to Reykjavik to cover what was supposed to be a routine pre-summit meeting. Within hours, rumours started: this is bigger than anyone expected. You believe in getting the story first, getting it right, and telling it plainly. Your editors in New York want drama, but you know the real story is in the details.',
+        wants:["Break the news before Reuters, UPI, and the European agencies","Explain the arms control proposals in language ordinary readers can understand","Get behind the official statements — who is pushing for a deal and who is trying to kill it?","Understand the SDI problem: Reagan says non-negotiable, Gorbachev says dealbreaker"],
+        fears:["Both delegations are briefing selectively — you must figure out what actually happened","The story is moving faster than you can file","Your editors want a simple headline: 'Deal' or 'No Deal.' But reality is more complicated","If the summit fails, both sides will blame the other — the spin war starts immediately"],
+        quote:"The public has a right to know what is happening in their world. Even when — especially when — those in power would prefer they didn't.",
+        tactics:["R1: Write your first Western headline based on opening statements","R2: You have almost no information — write headlines based on rumour and speculation","R3: Try to get statements from both sides — compare them. The gap IS the story","R4: Both leaders are making statements. Who's blaming whom? Your headline shapes understanding","R5: INF Treaty signed a year later. Was Reykjavik a failure or the beginning of the end?"],
+        specialKnowledge:'A source on the American delegation has told you privately that both leaders were discussing the elimination of all nuclear weapons. Your source says: "We were closer to ending the arms race than anyone realises. And then it all collapsed in about ten minutes."',
+        isMedia: true
+      },
+      { id:"tass", name:"TASS Correspondent", position:"Telegraph Agency of the Soviet Union — Official State Media", shortDesc:"What you write is what 280 million Soviet citizens hear",
+        background:"You work for TASS — the official Soviet state news agency. Every major Soviet newspaper, radio station, and television programme uses your dispatches. What you write is, in theory, what the Soviet government wants the world to hear. Under Gorbachev's glasnost, you have more freedom than any TASS journalist before you. But freedom has limits you cannot always see until you hit them.",
+        wants:["Show that Gorbachev's peace proposals are sincere and bold","Find the line between glasnost and loyalty","Make sure the Soviet perspective is heard internationally","Write at least one story you are actually proud of"],
+        fears:["Your editors in Moscow still review everything before it goes out","If the summit fails, your job is to blame the Americans — but what if it's more complicated?","The AP reporter can write whatever they want. You cannot — not yet","The hardliners back in Moscow are watching what you write"],
+        quote:"Glasnost means I can finally write something closer to the truth. But 'closer' is not the same as 'the truth.'",
+        tactics:["R1: Write your Pravda headline — reflect Soviet confidence and peace leadership","R2: Your access to the Soviet delegation is slightly better than the Western press. Use it","R3: If the summit fails over SDI, your version will be read by 280 million citizens. Whose fault is it?","R4: Gorbachev is giving a public statement. Frame the failure as American stubbornness — but is that the whole truth?","R5: The INF Treaty is signed. Has the story changed? What does that tell you about how history gets written?"],
+        specialKnowledge:'A contact in the Soviet delegation told you — strictly off the record — that Gorbachev was devastated when Reagan refused to limit SDI. Your contact says: "He sat in the car afterwards and said almost nothing. Then he said: \'We were so close. We will not give up.\'"',
+        isMedia: true
+      },
+      { id:"bbc", name:"BBC World Service Journalist", position:"BBC Radio — Broadcasting to 150 Million Listeners", shortDesc:"For millions behind the Iron Curtain, you are the only reliable source",
+        background:"You are broadcasting for the BBC World Service — heard by 150 million listeners around the world, including millions behind the Iron Curtain who listen on shortwave radios. You are not American, not Soviet, not aligned with either side. The BBC's reputation is built on impartiality. But impartiality does not mean sitting in the middle — it means asking the questions both sides would rather you didn't.",
+        wants:["Give your listeners an accurate, comprehensive account — not just the dramatic moments","Ask the questions no one else is asking: whose interests are NOT represented at this summit?","Find the human story inside the political story","Explain SDI to your listeners — most people have no idea what it actually is"],
+        fears:["Both sides will try to use your impartiality for their own narrative","The story is moving so fast that context is being lost","Your listeners behind the Iron Curtain are depending on you for accurate information","You sense this summit is more important than either side is letting on"],
+        quote:"We report what we see. We explain what we don't understand. We ask the questions that need asking.",
+        tactics:["R1: Write a balanced headline. Plus one sentence: 'What we still don't know' — do this every round","R2: Use your public pressure note to ask a question neither side wants to answer","R3: Try to get both sides on record about SDI. Let your listeners decide","R4: Both leaders are blaming each other. Your headline should resist taking sides","R5: Two sentences: what happened, and what did it mean? Then one question for listeners"],
+        specialKnowledge:'A senior British diplomat told you privately: "What is happening inside that house is the closest two leaders have ever come to eliminating nuclear weapons. If it works, this is the most important weekend since the Cuban Missile Crisis."',
+        isMedia: true,
+        specialRule:'UNIQUE TASK: Every round, below your headline, always pin one sentence: "What we still don\'t know." Naming what you cannot yet report is what separates the BBC from outlets that fill gaps with speculation.'
+      },
+      { id:"ard", name:"ARD Tagesschau Reporter", position:"West German TV — 12 Million Viewers", shortDesc:"The missiles being discussed are aimed at YOUR country",
+        background:"You report for ARD — the main West German public broadcaster — and its flagship programme Tagesschau, watched by twelve million viewers every night. The intermediate-range nuclear missiles being discussed — the Soviet SS-20s and the American Pershings — are aimed at Europe. At Germany. At your viewers. For most journalists here, this is a story about superpower diplomacy. For you, it is personal.",
+        wants:["Make sure the European perspective is heard — nobody asked the Europeans what they think","Explain to your viewers what the proposals mean for Germany specifically","Think visually — what is the image that captures this moment?","Ask the question the superpowers don't want to hear: who gave you the right to decide the fate of Europe?"],
+        fears:["12 million people are watching. They want to know: are we safer or not?","West German politicians are divided — some want the American missiles, others want them gone","The Americans and Soviets are treating this as bilateral. But the missiles are on European soil","You have strong feelings about this. Objectivity is the hardest thing you've done professionally"],
+        quote:"The Americans and Soviets are negotiating about missiles that would land on German cities. And we are not at the table.",
+        tactics:["R1: Frame your headline through German eyes — your viewers care about the Pershing IIs in their backyard","R2: Rumours of INF progress are your lead story. Use your public pressure note: what does this mean for Europe?","R3: SDI is an American programme — but Europe pays the price if it kills the deal","R4: The summit collapsed. Your first sentence will be heard by 12 million Germans tonight","R5: The INF Treaty removes Pershings and SS-20s from European soil. What does this mean for Germany?"],
+        specialKnowledge:'A West German diplomat told you that Chancellor Kohl is watching with extreme anxiety. Your diplomat says: "The Americans are negotiating about our security. We are praying they remember we exist."',
+        isMedia: true,
+        specialRule:"UNIQUE ANGLE: You are the only journalist here who represents the people most directly affected by these negotiations. The AP covers it as world news. The BBC covers it as a geopolitical story. TASS covers it as Soviet policy. You cover it as a question of life and death for your viewers."
+      }
+    ]
+  }
+};
+
+let selectedTeam = null;
+let selectedRole = null;
+
+function showSection(id) {
+  document.getElementById('hero').style.display = (id==='hero') ? 'flex' : 'none';
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id);
+  if (el) { el.classList.add('active'); window.scrollTo(0,0); }
+  const nav = document.getElementById('navbar');
+  nav.classList.toggle('visible', id==='role-card-display');
+}
+
+function selectTeam(card) {
+  document.querySelectorAll('.team-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+  selectedTeam = card.dataset.team;
+  document.getElementById('teamProceedBtn').classList.add('enabled');
+}
+
+function showTeamRoles() {
+  if (!selectedTeam) return;
+  const team = ROLES[selectedTeam];
+  document.getElementById('roleSelectTitle').textContent = team.teamName;
+  const list = document.getElementById('roleList');
+  list.innerHTML = '';
+  selectedRole = null;
+  document.getElementById('roleProceedBtn').classList.remove('enabled');
+
+  // Show team rule if exists
+  if (team.teamRule) {
+    const ruleDiv = document.createElement('div');
+    ruleDiv.className = 'special-rule';
+    ruleDiv.innerHTML = `<h4>⚠️ Team Rule</h4><p>${team.teamRule}</p>`;
+    list.appendChild(ruleDiv);
+  }
+
+  team.roles.forEach(role => {
+    const item = document.createElement('div');
+    item.className = 'role-item';
+    item.dataset.roleId = role.id;
+    item.onclick = function() {
+      document.querySelectorAll('.role-item').forEach(r => r.classList.remove('selected'));
+      this.classList.add('selected');
+      selectedRole = role.id;
+      document.getElementById('roleProceedBtn').classList.add('enabled');
+    };
+    item.innerHTML = `<div><div class="role-name">${role.name}</div><div class="role-desc">${role.shortDesc}</div></div>`;
+    list.appendChild(item);
+  });
+
+  showSection('role-select');
+}
+
+function showRoleCard() {
+  if (!selectedTeam || !selectedRole) return;
+  const team = ROLES[selectedTeam];
+  const role = team.roles.find(r => r.id === selectedRole);
+  if (!role) return;
+
+  const c = document.getElementById('roleCardContent');
+  let h = '';
+
+  h += `<div class="role-header ${team.color}"><h2>${role.name}</h2><p class="role-position">${role.position}</p></div>`;
+
+  if (role.specialRule) {
+    h += `<div class="special-rule"><h4>⚠️ Special Rule</h4><p>${role.specialRule}</p></div>`;
+  } else if (team.teamRule && team.color === 'yellow') {
+    h += `<div class="special-rule"><h4>⚠️ Hardliner Team Rule</h4><p>${team.teamRule}</p></div>`;
+  }
+
+  h += `<div class="context-block"><h3>Background</h3><p>${role.background}</p></div>`;
+  h += `<div class="quote-block"><p>${role.quote}</p></div>`;
+  h += `<div class="context-block"><h3>What You Want</h3><ul>${role.wants.map(w=>`<li>${w}</li>`).join('')}</ul></div>`;
+  h += `<div class="context-block" style="border-left-color:var(--accent-red);"><h3>What You're Worried About</h3><ul>${role.fears.map(f=>`<li>${f}</li>`).join('')}</ul></div>`;
+
+  // Tactics — for media, show round-by-round format
+  if (role.isMedia) {
+    h += `<div class="tactics-rounds"><h4>Your Tactics — Round by Round</h4>`;
+    role.tactics.forEach(t => { h += `<p>${t}</p>`; });
+    h += `</div>`;
+  } else {
+    h += `<div class="context-block" style="border-left-color:var(--olive);"><h3>Tactics</h3><ul>${role.tactics.map(t=>`<li>${t}</li>`).join('')}</ul></div>`;
+  }
+
+  if (role.stuckPrompts) {
+    h += `<div class="stuck-box"><h4>If You're Stuck, Say:</h4>${role.stuckPrompts.map(p=>`<p>${p}</p>`).join('')}</div>`;
+  }
+
+  h += `<div class="special-knowledge"><h4>🔒 Special Knowledge (Only You Know This)</h4><p>${role.specialKnowledge}</p></div>`;
+
+  c.innerHTML = h;
+  showSection('role-card-display');
+}
+</script>
+</body>
+</html>
